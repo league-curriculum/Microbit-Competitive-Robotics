@@ -22,3 +22,7 @@ deploy:
 # Remove generated Hugo artifacts
 clean:
     rm -rf site/public site/resources/_gen site/.hugo_build.lock
+
+# Serve the robot models (design/) at http://127.0.0.1:8790
+models:
+    python3 -m http.server 8790 --bind 127.0.0.1 --directory design

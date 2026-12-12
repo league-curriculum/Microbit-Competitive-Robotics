@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot models</title>
+<style>
+:root { color-scheme: light dark; --bg: #f6f5f2; --card: #fff; --ink: #1d1d1f; --mute: #6b6b70; --line: #e2e0da; --accent: #c0392b; }
+@media (prefers-color-scheme: dark) { :root { --bg: #17171a; --card: #222226; --ink: #ececee; --mute: #9a9aa2; --line: #333338; } }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 32px clamp(16px, 4vw, 48px) 48px; background: var(--bg); color: var(--ink); font: 15px/1.45 -apple-system, system-ui, sans-serif; }
+header, main { max-width: 1240px; margin: 0 auto; }
+h1 { font-size: 28px; margin: 0 0 6px; }
+h2 { font-size: 20px; margin: 28px 0 12px; }
+header p { margin: 0; color: var(--mute); max-width: 70ch; }
+.grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #f7f7f7; display: block; }
+.card div { padding: 12px 16px 14px; }
+.card h3 { font-size: 17px; margin: 0 0 4px; }
+.card p { margin: 0; color: var(--mute); font-size: 14px; }
+a { color: var(--ink); }
+</style></head><body>
+<header><h1>Robot models</h1>
+<p>3D models of the class robots. Click a picture to open its 3D viewer: drag to turn it, tick parts on and off, and use Explode to pull it apart.</p></header>
+<main>
+<h2>Nezha robots</h2>
+<div class="grid">
+<a class="card" href="nezha/view/classic.html"><img src="nezha/img/classic.png" alt="Classic Nezha robot"><div><h3>Classic</h3><p>Two plates with the motors between them, reflectance sensor and ball caster in front</p></div></a>
+<a class="card" href="nezha/view/gripper.html"><img src="nezha/img/gripper.png" alt="Gripper Nezha robot"><div><h3>Gripper</h3><p>The classic chassis with a servo gripper on the front</p></div></a>
+<a class="card" href="nezha/view/portal.html"><img src="nezha/img/portal.png" alt="Portal Nezha robot"><div><h3>Portal</h3><p>A student design: two panels, the brick under printed supports, paddle gripper</p></div></a>
+</div>
+<h2>Cutebots</h2>
+<div class="grid">
+<a class="card" href="cutebot/view/pro.html"><img src="cutebot/img/pro.png" alt="Cutebot Pro"><div><h3>Cutebot Pro</h3><p>Elecfreaks Cutebot Pro, part by part</p></div></a>
+<a class="card" href="cutebot/view/cutebot.html"><img src="cutebot/img/cutebot.png" alt="Cutebot"><div><h3>Cutebot</h3><p>The round Cutebot, first draft (outline only)</p></div></a>
+</div>
+<p style="margin-top:28px"><a href="nezha/index.html">Nezha robots with sizes and sources</a></p>
+</main></body></html>
