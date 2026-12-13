@@ -25,7 +25,7 @@
       {{ range . }}
       <li>
         <a href="{{ .RelPermalink }}" class="lesson-link">{{ .Title }}</a>
-        {{ with .Params.description }}<div class="lesson-blurb">{{ . | markdownify }}</div>{{ end }}
+        {{ with .Description }}<div class="lesson-blurb">{{ . | markdownify }}</div>{{ end }}
       </li>
       {{ end }}
     </ul>

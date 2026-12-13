@@ -20,7 +20,7 @@
     {{ end }}
   </span>
   <h1 class="session-title">{{ .Title }}</h1>
-  {{ with .Params.description }}<p class="session-summary">{{ . }}</p>{{ end }}
+  {{ with .Description }}<p class="session-summary">{{ . }}</p>{{ end }}
 
   {{ if or .Params.duration_min .Params.prog_level .Params.run_sheet }}
   <div class="at-a-glance">
