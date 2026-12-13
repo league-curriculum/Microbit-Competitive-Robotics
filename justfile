@@ -11,6 +11,11 @@ dev:
 load:
     python3 microbit-loader/load_microbit.py
 
+# Rebuild the Robots section's models, pictures and STLs (site/static/robots/; commit them).
+# Needs Chrome, and the robot STLs from design/nezha/build.py and design/cutebot/build.py
+robots *slugs:
+    uv run design/site/build.py {{slugs}}
+
 # Build the full static site into site/public
 build:
     hugo --minify --source site

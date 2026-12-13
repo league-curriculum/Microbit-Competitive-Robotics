@@ -1,0 +1,25 @@
+{{ define "head" }}<style>.content.session-content { max-width: 1240px; }</style>{{ end }}
+{{ define "main" }}
+<section class="session-header" data-jump="Overview">
+  <span class="eyebrow"><span>3D models</span></span>
+  <h1 class="session-title">{{ .Title }}</h1>
+</section>
+<div class="robots-intro">{{ .Content }}</div>
+
+{{ $pages := .Pages.ByWeight }}
+<section class="rgroup" data-jump="Robots">
+  <h2 id="robots">Robots</h2>
+  <ul class="rcards">{{ range where $pages "Params.kind" "robot" }}{{ partial "robot-card.html" . }}{{ end }}</ul>
+</section>
+
+{{ $parts := where $pages "Params.kind" "part" }}
+<section class="rgroup" data-jump="Parts">
+  <h2 id="parts">Parts</h2>
+  {{ range $cat := slice "Electronics" "Drive" "Sensors" "Chassis" "Printed" }}
+  {{ with where $parts "Params.category" $cat }}
+  <h3 class="rcat">{{ $cat }}</h3>
+  <ul class="rcards small">{{ range . }}{{ partial "robot-card.html" . }}{{ end }}</ul>
+  {{ end }}
+  {{ end }}
+</section>
+{{ end }}

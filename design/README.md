@@ -11,6 +11,7 @@ robots can be changed and rebuilt from this repo alone.
 | `cutebot/` | The Elecfreaks Cutebot Pro and Cutebot ([cutebot/README.md](cutebot/README.md)) |
 | `viewer/` | The 3D viewer: `pack.py` packs a robot's STLs into one HTML page |
 | `index.html` | Every robot's picture, linked to its 3D viewer |
+| `site/` | `build.py` makes the course site's Robots and Parts pages' files (`just robots`) |
 
 ## Look at them
 
@@ -31,6 +32,14 @@ Needs [OpenSCAD](https://openscad.org) (2025 or later, for the Manifold backend;
 
 Each writes `stl/` (one STL per component, not kept in git), `img/<robot>.png` and
 `view/<robot>.html`.
+
+## On the course site
+
+Each robot and part is a page, `site/content/robots/<n>-<slug>.md`; its front matter names
+the meshes to show (`model.robot`, with `only`/`except`, or `model.pieces`) and the STL
+files to offer (`downloads`). `just robots` (`uv run design/site/build.py [slug ...]`) writes
+`site/static/robots/<slug>/` and `site/data/robots/`, which are committed, because the Pages
+build only runs Hugo. Run the robot builds above first: it reads their `stl/` folders.
 
 ## Licences of the copied parts
 

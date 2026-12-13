@@ -1,0 +1,62 @@
+{{ define "head" }}<style>.content.session-content { max-width: 1240px; }</style>{{ end }}
+{{ define "main" }}
+{{ $slug := .Slug }}{{ $d := index hugo.Data.robots $slug }}{{ $base := .RelPermalink }}
+{{ $isRobot := eq .Params.kind "robot" }}
+<p class="rcrumb"><a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a> › {{ if $isRobot }}<a href="{{ .Parent.RelPermalink }}#robots">Robots</a>{{ else }}<a href="{{ .Parent.RelPermalink }}#parts">Parts</a>{{ end }}</p>
+<div class="rhero" data-jump="Overview">
+  <div class="turntable" id="turntable" data-model="{{ $base }}model.js" data-three="{{ "vendor/three-0.147.0.min.js" | relURL }}"
+       data-orbit="{{ "vendor/OrbitControls-0.147.0.js" | relURL }}" data-scene="{{ "js/scene.js" | relURL }}">
+    <img src="{{ $base }}iso.webp" width="880" height="660" alt="{{ .Title }}, seen from above and to one side">
+    <canvas aria-hidden="true"></canvas>
+    <button type="button" class="rbtn spin" id="spin" hidden>Pause</button>
+    <a class="rbtn open" id="open-viewer" href="{{ $base }}viewer.html">Open 3D viewer</a>
+  </div>
+  <div class="about">
+    <h1>{{ .Title }}</h1>
+    <p class="lead">{{ .Description }}</p>
+    <dl>
+      {{ with $d }}<div><dt>Size</dt><dd class="mm">{{ .size }} mm</dd></div>{{ end }}
+      {{ with .Params.made }}<div><dt>Where from</dt><dd>{{ . }}</dd></div>{{ end }}
+      {{ range .Params.facts }}<div><dt>{{ index . 0 }}</dt><dd>{{ index . 1 }}</dd></div>{{ end }}
+      {{ if not $isRobot }}
+      {{ $used := slice }}{{ range where .Parent.Pages "Params.kind" "robot" }}{{ if in .Params.parts $slug }}{{ $used = $used | append . }}{{ end }}{{ end }}
+      <div><dt>Used on</dt><dd>{{ range $i, $r := $used }}{{ if $i }}, {{ end }}<a href="{{ $r.RelPermalink }}">{{ $r.Title }}</a>{{ else }}None of the class robots yet{{ end }}</dd></div>
+      {{ end }}
+    </dl>
+    {{ if and (not $isRobot) $d.files }}
+    <p class="ractions"><a class="rbtn main" href="{{ $base }}{{ $slug }}.zip" download>Download all STL files</a> <span class="mm">{{ partial "bytes.html" $d.zip_bytes }} zip</span></p>
+    {{ end }}
+    {{ range .Params.links }}<p class="rlink"><a href="{{ index . 1 }}">{{ index . 0 }} ↗</a></p>{{ end }}
+  </div>
+</div>
+
+{{ if $isRobot }}
+<section class="rgroup" data-jump="Parts">
+  <h2 id="parts">What it's made of</h2>
+  <ul class="rcards small">
+    {{ range .Params.parts }}{{ with index (where $.Parent.Pages "Slug" .) 0 }}{{ partial "robot-card.html" . }}{{ else }}{{ errorf "robot page names a part with no page: %s" . }}{{ end }}{{ end }}
+  </ul>
+</section>
+{{ else if $d.files }}
+<section class="rfiles" data-jump="STL files">
+  <h2 id="files">STL files</h2>
+  <ul>
+    {{ range .Params.downloads }}{{ $name := .name }}{{ $f := index (where $d.files "name" $name) 0 }}
+    <li><a href="{{ $base }}files/{{ .name }}.stl" download>
+      <img src="{{ $base }}files/{{ .name }}.webp" width="320" height="240" alt="" loading="lazy">
+      <span class="what"><b>{{ .title }}</b>{{ with .note }}<span>{{ . }}</span>{{ end }}<span class="mm">{{ $f.size }} mm</span></span>
+      <span class="get">STL<span class="mm">{{ partial "bytes.html" $f.bytes }}</span></span>
+    </a></li>
+    {{ end }}
+  </ul>
+  <p class="rnote">Millimetres. Each file is centred and stands on the bed.</p>
+</section>
+{{ end }}
+
+{{ with .Content }}<section class="rprose" data-jump="Notes">{{ . }}</section>{{ end }}
+
+<dialog id="viewer" aria-label="3D viewer: {{ .Title }}">
+  <div class="bar"><span>{{ .Title }}</span><button type="button" class="rbtn" id="close-viewer">Close</button></div>
+</dialog>
+<script src="{{ "js/part.js" | relURL }}" defer></script>
+{{ end }}

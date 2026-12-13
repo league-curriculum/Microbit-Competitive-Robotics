@@ -1,5 +1,5 @@
 {{- $group := .Get 0 -}}
-{{- $items := index .Site.Data.parts3d $group -}}
+{{- $items := index hugo.Data.parts3d $group -}}
 {{- if $items -}}
 <div class="part-grid">
   {{- range $items }}

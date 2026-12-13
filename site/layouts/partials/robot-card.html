@@ -1,0 +1,7 @@
+{{- $slug := .Slug -}}{{- $d := index hugo.Data.robots $slug -}}
+<li class="rcard">
+  <div class="pic"><img src="{{ .RelPermalink }}iso.webp" width="880" height="660" alt="" loading="lazy"></div>
+  <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  <p>{{ .Description }}</p>
+  <p class="meta">{{ with $d }}<span class="mm">{{ .size }} mm</span>{{ end }}{{ with .Params.made }}<span>{{ . }}</span>{{ end }}</p>
+</li>
